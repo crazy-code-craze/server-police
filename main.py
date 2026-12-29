@@ -2,6 +2,7 @@
 import os
 import discord
 from datetime import timedelta
+from database import database
 
 TOKEN = os.getenv("DISCORD_TOKEN")
 
