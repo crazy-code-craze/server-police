@@ -18,6 +18,8 @@ bot = discord.Client(intents=intents)
 
 @bot.event
 async def on_ready():
+    await database.connect()
+    print("Neon database connected!")
     print(f"Server-Police is online as {bot.user}!")
     print("Automatic moderation timeout is enabled.")
 
