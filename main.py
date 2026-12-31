@@ -69,7 +69,7 @@ async def on_automod_action_execution(execution):
 
 @bot.tree.command(name="wipe", description="deletes a chosen number of messages")
 async def delete_messages(interaction: discord.Interaction, amount: int):
-    if amount > 100:
+    if not 1 <= amount <= 100:
         await interaction.response.send_message("You can only delete up to 100 messages at a time.", ephemeral=True)
         return
     
