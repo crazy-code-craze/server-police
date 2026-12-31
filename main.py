@@ -14,7 +14,7 @@ intents = discord.Intents.default()
 intents.members = True
 intents.auto_moderation_execution = True
 
-bot = discord.Client(intents=intents)
+bot = commands.Bot(command_prefix="!", intents=intents)
 
 
 @bot.event
