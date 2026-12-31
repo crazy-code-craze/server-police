@@ -24,10 +24,10 @@ async def on_ready():
     print(f"Server-Police is online as {bot.user}!")
     print("Automatic moderation timeout is enabled.")
     try:
-    synced = await bot.tree.sync()
-    print(f"Synced {len(synced)} slash command(s).")
-except Exception as error:
-    print(f"Slash command sync failed: {error}")
+        synced = await bot.tree.sync()
+        print(f"Synced {len(synced)} slash command(s).")
+    except Exception as error:
+        print(f"Slash command sync failed: {error}")
 
 
 @bot.event
