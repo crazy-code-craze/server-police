@@ -23,11 +23,11 @@ async def on_ready():
     print("Neon database connected!")
     print(f"Server-Police is online as {bot.user}!")
     print("Automatic moderation timeout is enabled.")
-        try:
-        synced = await bot.tree.sync()
-        print(f"Synced {len(synced)} slash command(s).")
-    except Exception as error:
-        print(f"Slash command sync failed: {error}")
+    try:
+    synced = await bot.tree.sync()
+    print(f"Synced {len(synced)} slash command(s).")
+except Exception as error:
+    print(f"Slash command sync failed: {error}")
 
 
 @bot.event
