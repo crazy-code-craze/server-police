@@ -66,4 +66,25 @@ async def on_automod_action_execution(execution):
         print(f"AutoMod timeout error: {error}")
 
 
+@bot.tree.command(name="wipe", description="deletes a chosen number of messages")
+async def delete_messages(interaction: discord.Interaction, amount: int):
+    if amount > 100:
+        await interaction.response.send_message("You can only delete up to 100 messages at a time.", ephemeral=True)
+        return
+    
+    await interaction.response.defer(ephemeral=True)
+
+    try:
+       
+        deleted = await interaction.channel.purge(limit=amount)
+      
+        await interaction.followup.send(f"Successfully deleted {len(deleted)} messages.")
+    except discord.Forbidden:
+       
+        await interaction.followup.send("I cannot delete messages here. Please make sure my bot role has 'Manage Messages' enabled!")
+    except Exception as e:
+        await interaction.followup.send(f"An error occurred: {e}")
+
+
+
 bot.run(TOKEN)
